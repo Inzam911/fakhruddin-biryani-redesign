@@ -1,190 +1,269 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ফখরুদ্দিন বিরিয়ানি — ১৯৬৬ থেকে</title>
-  <meta name="description" content="ফখরুদ্দিন বিরিয়ানির হোমপেজের রিডিজাইন ধারণা — কালপুরুষ ফন্টে, প্রিমিয়াম ও সরল।">
-  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
-  <style>
-    :root {
-      --bg-base: #11221B;
-      --bg-elevated: #172C23;
-      --accent: #C89B3C;
-      --text-primary: #F4EFE6;
-      --text-muted: #A3B1AA;
-      --border-subtle: rgba(244, 239, 230, 0.14);
-      --border-accent: rgba(200, 155, 60, 0.35);
-      --container-max: 1040px;
-      --gutter: clamp(1.25rem, 5vw, 3rem);
-      --font-bn: 'Kalpurush', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      font-family: var(--font-bn);
-      font-weight: 400;
-      -webkit-font-smoothing: antialiased;
-    }
-    body { line-height: 1.7; font-size: 1.0625rem; overflow-x: hidden; }
-    h1, h2, h3, h4, p, a, button, span { font-family: var(--font-bn); font-weight: 400; }
-    .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
-    .site-header { border-bottom: 1px solid var(--border-subtle); background-color: var(--bg-base); }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 1.5rem; }
-    .brand { text-decoration: none; color: var(--text-primary); font-size: 1.4rem; display: inline-flex; align-items: baseline; gap: 0.6rem; }
-    .brand-year { color: var(--accent); font-size: 0.95rem; }
-    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 1rem; }
-    .nav-links a:hover { color: var(--text-primary); }
-    .hero { padding-block: clamp(4.5rem, 12vw, 8.5rem); border-bottom: 1px solid var(--border-subtle); }
-    .hero-eyebrow { color: var(--accent); font-size: 1rem; margin-bottom: 1.25rem; }
-    .hero-title { font-size: clamp(2.5rem, 6.5vw, 4.5rem); line-height: 1.18; max-width: 15ch; margin-bottom: 1.5rem; }
-    .hero-lead { color: var(--text-muted); font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.65; max-width: 44ch; margin-bottom: 2.5rem; }
-    .btn-primary { display: inline-block; background-color: var(--accent); color: var(--bg-base); text-decoration: none; font-size: 1.125rem; padding: 0.9rem 2.2rem; border-radius: 2px; border: 1px solid var(--accent); }
-    .btn-primary:hover { background-color: transparent; color: var(--accent); }
-    .section { padding-block: clamp(4rem, 9vw, 6.5rem); border-bottom: 1px solid var(--border-subtle); }
-    .section-header { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
-    .section-kicker { color: var(--accent); font-size: 0.95rem; margin-bottom: 0.5rem; }
-    .section-title { font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.25; }
-    .menu-group { margin-bottom: 3rem; }
-    .menu-group:last-child { margin-bottom: 0; }
-    .menu-group-label { color: var(--accent); font-size: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-accent); margin-bottom: 0.5rem; }
-    .menu-list { list-style: none; }
-    .menu-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1.5rem; align-items: baseline; padding-block: 1.25rem; border-bottom: 1px solid var(--border-subtle); }
-    .menu-name { font-size: clamp(1.2rem, 2.5vw, 1.4rem); line-height: 1.35; }
-    .menu-meta { font-size: 0.95rem; color: var(--text-muted); grid-column: 1 / 2; }
-    .menu-prices { display: flex; gap: 1.5rem; align-items: baseline; justify-content: flex-end; text-align: right; grid-row: 1 / 2; grid-column: 2 / 3; }
-    .price-pair { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3; }
-    .price-label { font-size: 0.85rem; color: var(--text-muted); }
-    .price-value { font-size: clamp(1.15rem, 2.2vw, 1.3rem); }
-    .dala-panel { background-color: var(--bg-elevated); border: 1px solid var(--border-subtle); padding: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
-    .dala-copy h2 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.25; margin-bottom: 1rem; }
-    .dala-copy p { color: var(--text-muted); font-size: 1.08rem; max-width: 48ch; }
-    .dala-action { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); }
-    .dala-price-label { font-size: 0.95rem; color: var(--accent); }
-    .dala-price-amount { font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.15; }
-    .btn-outline { display: inline-block; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-size: 1.05rem; padding: 0.8rem 1.8rem; border-radius: 2px; }
-    .btn-outline:hover { background-color: var(--accent); color: var(--bg-base); }
-    .site-footer { padding-block: 3rem 3.5rem; }
-    .footer-inner { display: flex; flex-direction: column; gap: 1rem; }
-    .footer-main { display: flex; flex-direction: column; gap: 0.75rem; }
-    .footer-brand { font-size: 1.25rem; }
-    .footer-contact { color: var(--text-muted); font-size: 1rem; text-decoration: none; }
-    .footer-contact:hover { color: var(--accent); }
-    .footer-note { color: var(--text-muted); font-size: 0.9rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); }
-    @media (min-width: 720px) {
-      .nav-links { gap: 2.25rem; }
-      .menu-row { grid-template-columns: 1.4fr 1fr auto; }
-      .menu-meta { grid-column: 2 / 3; }
-      .menu-prices { grid-column: 3 / 4; }
-      .dala-panel { grid-template-columns: 1.35fr 0.65fr; align-items: center; }
-      .dala-action { padding-top: 0; padding-left: 2.5rem; border-top: none; border-left: 1px solid var(--border-subtle); }
-      .footer-main { flex-direction: row; align-items: baseline; justify-content: space-between; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফখরুদ্দিন বিরিয়ানি — ১৯৬৬ থেকে ঢাকার আসল কাচ্চি</title>
+<meta name="description" content="১৯৬৬ থেকে ফখরুদ্দিনের মাটন কাচ্চি, বিরিয়ানি ডালা ও ঐতিহ্যবাহী পদ। হোমপেজ রিডিজাইন ধারণা।">
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+<style>
+:root{
+  --ink:#160D07; --ink2:#211208; --card:#241509; --cream:#FBF3E4; --muted:#CBB99B;
+  --gold:#D9A441; --gold2:#F0C46B; --maroon:#8C2B1B; --line:rgba(217,164,65,.28);
+  --wrap:1140px; --gutter:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Kalpurush',sans-serif;background:var(--ink);color:var(--cream);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(22,13,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:14px;gap:16px}
+.logo{display:flex;align-items:baseline;gap:10px;font-size:1.55rem;line-height:1}
+.logo b{font-weight:400;color:var(--gold2)}
+.logo span{font-size:.95rem;color:var(--muted)}
+.links{display:flex;gap:30px;font-size:1.05rem;color:var(--muted)}
+.links a:hover{color:var(--gold2)}
+.btn{display:inline-block;background:var(--gold);color:#231304;padding:12px 30px;border-radius:999px;font-size:1.1rem;border:1px solid var(--gold);transition:.2s}
+.btn:hover{background:transparent;color:var(--gold2)}
+.btn-ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.nav .btn{padding:8px 24px;font-size:1rem}
+/* hero */
+.hero{position:relative;padding-block:clamp(48px,8vw,96px) clamp(56px,8vw,100px);background:radial-gradient(900px 520px at 85% 30%,rgba(140,43,27,.55),transparent 65%),radial-gradient(700px 500px at 0% 0%,rgba(217,164,65,.16),transparent 60%),var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,72px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:5px 18px;font-size:1rem;margin-bottom:26px;background:rgba(217,164,65,.08)}
+h1{font-size:clamp(2.7rem,6.2vw,4.6rem);line-height:1.16;font-weight:400}
+h1 .gold{color:var(--gold2)}
+.lead{color:var(--muted);font-size:clamp(1.12rem,2vw,1.32rem);max-width:34em;margin-block:24px 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:clamp(24px,4vw,52px);margin-top:48px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.stat b{display:block;font-weight:400;font-size:1.7rem;color:var(--gold2);line-height:1.2}
+.stat span{color:var(--muted);font-size:.98rem}
+.plate{position:relative;justify-self:center;width:min(480px,88vw);aspect-ratio:1}
+.plate::before{content:"";position:absolute;inset:-18px;border:1px solid var(--line);border-radius:50%}
+.plate::after{content:"";position:absolute;inset:-38px;border:1px dashed rgba(217,164,65,.22);border-radius:50%}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid rgba(217,164,65,.55);box-shadow:0 40px 90px rgba(0,0,0,.65)}
+.badge{position:absolute;left:-8px;bottom:34px;background:var(--cream);color:#2A1608;border-radius:16px;padding:12px 20px;box-shadow:0 18px 40px rgba(0,0,0,.5);line-height:1.35}
+.badge b{display:block;font-weight:400;font-size:1.45rem;color:var(--maroon)}
+.badge span{font-size:.95rem;color:#6B543C}
+.badge2{left:auto;right:-6px;bottom:auto;top:26px;background:var(--maroon);color:var(--cream)}
+.badge2 b{color:var(--gold2);font-size:1.25rem}
+.badge2 span{color:#F3D9C8}
+/* strip */
+.strip{background:var(--gold);color:#2A1608;overflow:hidden;padding-block:12px;font-size:1.12rem;white-space:nowrap}
+.strip div{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;padding-inline:16px}
+/* sections */
+section{padding-block:clamp(60px,9vw,104px)}
+.kicker{color:var(--gold);font-size:1.05rem;margin-bottom:8px}
+h2{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.25;font-weight:400}
+.sub{color:var(--muted);max-width:38em;margin-top:14px;font-size:1.12rem}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:44px}
+/* menu cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card .ph{background:#000;aspect-ratio:4/3;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.body{padding:24px 24px 26px}
+.tag{display:inline-block;background:rgba(140,43,27,.35);color:#F0B49A;border-radius:999px;padding:2px 14px;font-size:.92rem;margin-bottom:10px}
+.card h3{font-size:1.55rem;font-weight:400;line-height:1.35}
+.card p{color:var(--muted);margin-block:8px 18px}
+.prices{display:flex;gap:10px;flex-wrap:wrap}
+.price{border:1px solid var(--line);border-radius:12px;padding:6px 16px;line-height:1.35}
+.price span{display:block;font-size:.85rem;color:var(--muted)}
+.price b{font-weight:400;font-size:1.3rem;color:var(--gold2)}
+/* dala */
+.dala{background:linear-gradient(120deg,#2A1408,#3D1B0B);border-block:1px solid var(--line)}
+.dala-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,6vw,72px);align-items:center}
+.dala .ph{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.dala .ph img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 62%}
+.big-price{font-size:clamp(2.6rem,5vw,3.8rem);color:var(--gold2);line-height:1.2;margin-block:18px 6px}
+.dala p{color:var(--muted);font-size:1.14rem;max-width:32em}
+.dala .cta{margin-top:30px}
+/* sides */
+.sides{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.side{display:flex;gap:18px;align-items:center;background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.side img{width:92px;height:92px;border-radius:16px;object-fit:cover;object-position:center 62%;flex:none}
+.side h3{font-size:1.3rem;font-weight:400}
+.side p{color:var(--muted);font-size:.98rem}
+.side b{font-weight:400;color:var(--gold2);font-size:1.25rem}
+/* heritage */
+.heritage{background:var(--cream);color:#2A1608;text-align:center}
+.heritage .kicker{color:var(--maroon)}
+.heritage h2{max-width:18em;margin-inline:auto}
+.heritage p{color:#5C4630;max-width:44em;margin:20px auto 0;font-size:1.16rem}
+.years{display:flex;justify-content:center;gap:clamp(28px,6vw,80px);margin-top:44px;flex-wrap:wrap}
+.years b{display:block;font-weight:400;font-size:2.2rem;color:var(--maroon);line-height:1.2}
+.years span{color:#7A5F42}
+/* footer */
+footer{padding-block:56px 40px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot .logo{font-size:1.8rem}
+.foot p{color:var(--muted);max-width:26em;margin-top:10px}
+.note{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+  .links{display:none}
+  .hero-grid,.dala-grid{grid-template-columns:1fr}
+  .plate{order:-1;width:min(340px,84vw)}
+  .grid,.sides{grid-template-columns:1fr}
+  .badge{left:0;bottom:10px}.badge2{right:0;top:6px}
+  h1{font-size:2.55rem}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand"><span>ফখরুদ্দিন বিরিয়ানি</span><span class="brand-year">১৯৬৬</span></a>
-      <nav class="nav-links" aria-label="প্রধান মেনু">
-        <a href="#menu">মেনু</a>
-        <a href="#dala">বিরিয়ানি ডালা</a>
-      </nav>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><b>ফখরুদ্দিন</b><span>বিরিয়ানি • ১৯৬৬</span></a>
+    <nav class="links">
+      <a href="#menu">মেনু</a><a href="#dala">বিরিয়ানি ডালা</a><a href="#heritage">ঐতিহ্য</a>
+    </nav>
+    <a class="btn" href="mailto:info@fakruddin.com?subject=অর্ডার%20অনুরোধ">অর্ডার করুন</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">★ ১৯৬৬ থেকে ঢাকার ঐতিহ্য</span>
+        <h1>এক হাঁড়ি কাচ্চি,<br><span class="gold">তিন প্রজন্মের গল্প।</span></h1>
+        <p class="lead">সুগন্ধি চিনিগুঁড়া চাল, নরম খাসির মাংস আর দমের সেই চিরচেনা ঘ্রাণ — ফখরুদ্দিনের কাচ্চি মানেই ঢাকার আসল স্বাদ।</p>
+        <div class="cta">
+          <a class="btn" href="#menu">মেনু দেখুন</a>
+          <a class="btn btn-ghost" href="#dala">ডালা অর্ডার করুন</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>১৯৬৬</b><span>প্রতিষ্ঠা</span></div>
+          <div class="stat"><b>৩ প্রজন্ম</b><span>একই ঐতিহ্য</span></div>
+          <div class="stat"><b>৳২৮০</b><span>থেকে শুরু</span></div>
+        </div>
+      </div>
+      <div class="plate">
+        <img src="img/kacchi-chinigura.jpg" alt="ফখরুদ্দিনের মাটন কাচ্চি বিরিয়ানি">
+        <div class="badge"><span>মাটন কাচ্চি হাফ</span><b>৳২৮০</b></div>
+        <div class="badge badge2"><span>বিরিয়ানি ডালা</span><b>৳৬,৫০০</b></div>
+      </div>
     </div>
-  </header>
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <p class="hero-eyebrow">ঢাকার ঐতিহ্যবাহী কাচ্চি বিরিয়ানি • ১৯৬৬ থেকে</p>
-        <h1 class="hero-title">ঢাকার আসল কাচ্চির স্বাদ।</h1>
-        <p class="hero-lead">সুগন্ধি চাল আর খাসির মাংসের সেই চিরচেনা স্বাদ — পাঁচ দশকেরও বেশি সময় ধরে একই যত্ন ও ঐতিহ্যে।</p>
-        <a href="mailto:info@fakruddin.com?subject=অর্ডার%20অনুরোধ" class="btn-primary">অর্ডার করুন</a>
+  </div>
+
+  <div class="strip"><div>
+    <span>মাটন কাচ্চি</span><span>✦</span><span>বিরিয়ানি ডালা</span><span>✦</span><span>চিকেন বিরিয়ানি</span><span>✦</span><span>বিফ তেহারি</span><span>✦</span><span>শাহী বোরহানি</span><span>✦</span><span>শাহী ফিরনি</span>
+  </div></div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">আমাদের মেনু</p>
+          <h2>সিগনেচার পদ</h2>
+          <p class="sub">প্রতিটি পদে সেই পুরনো রেসিপি আর যত্ন — দাম বর্তমান ওয়েবসাইট থেকে নেওয়া।</p>
+        </div>
+        <a class="btn btn-ghost" href="mailto:info@fakruddin.com?subject=অর্ডার%20অনুরোধ">ইমেইলে অর্ডার</a>
       </div>
-    </section>
-    <section id="menu" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">আমাদের মেনু</p>
-          <h2 class="section-title">সিগনেচার বিরিয়ানি ও অনুষঙ্গ</h2>
-        </div>
-        <div class="menu-group">
-          <h3 class="menu-group-label">বিরিয়ানি</h3>
-          <ul class="menu-list">
-            <li class="menu-row">
-              <span class="menu-name">মাটন কাচ্চি</span>
-              <span class="menu-meta">চিনিগুঁড়া চাল</span>
-              <div class="menu-prices">
-                <span class="price-pair"><span class="price-label">হাফ</span><span class="price-value">৳২৮০</span></span>
-                <span class="price-pair"><span class="price-label">ফুল</span><span class="price-value">৳৫২০</span></span>
-              </div>
-            </li>
-            <li class="menu-row">
-              <span class="menu-name">মাটন কাচ্চি</span>
-              <span class="menu-meta">বাসমতি চাল</span>
-              <div class="menu-prices">
-                <span class="price-pair"><span class="price-label">হাফ</span><span class="price-value">৳৩০০</span></span>
-                <span class="price-pair"><span class="price-label">ফুল</span><span class="price-value">৳৫৪০</span></span>
-              </div>
-            </li>
-            <li class="menu-row">
-              <span class="menu-name">চিকেন বিরিয়ানি</span>
-              <span class="menu-meta">ফুল</span>
-              <div class="menu-prices"><span class="price-value">৳৪২০</span></div>
-            </li>
-          </ul>
-        </div>
-        <div class="menu-group">
-          <h3 class="menu-group-label">সাথে যা থাকছে</h3>
-          <ul class="menu-list">
-            <li class="menu-row">
-              <span class="menu-name">বোরহানি</span>
-              <span class="menu-meta">২৫০ মিলি</span>
-              <div class="menu-prices"><span class="price-value">৳৬০</span></div>
-            </li>
-            <li class="menu-row">
-              <span class="menu-name">শাহী ফিরনি</span>
-              <span class="menu-meta">মিষ্টান্ন</span>
-              <div class="menu-prices"><span class="price-value">৳৫০</span></div>
-            </li>
-            <li class="menu-row">
-              <span class="menu-name">জালি কাবাব</span>
-              <span class="menu-meta">এক পিস</span>
-              <div class="menu-prices"><span class="price-value">৳৬০</span></div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <section id="dala" class="section">
-      <div class="container">
-        <div class="dala-panel">
-          <div class="dala-copy">
-            <p class="section-kicker">বড় আয়োজন ও পারিবারিক অনুষ্ঠান</p>
-            <h2>বিরিয়ানি ডালা</h2>
-            <p>পারিবারিক মিলনমেলা, উৎসব কিংবা বিশেষ যেকোনো বড় আয়োজনের জন্য সরাসরি ফখরুদ্দিন বিরিয়ানির ডালা অর্ডার করুন।</p>
-          </div>
-          <div class="dala-action">
-            <div>
-              <p class="dala-price-label">মূল্য</p>
-              <p class="dala-price-amount">৳৬,৫০০</p>
+      <div class="grid">
+        <article class="card">
+          <div class="ph"><img src="img/kacchi-chinigura.jpg" alt="মাটন কাচ্চি চিনিগুঁড়া"></div>
+          <div class="body">
+            <span class="tag">সবচেয়ে জনপ্রিয়</span>
+            <h3>মাটন কাচ্চি — চিনিগুঁড়া</h3>
+            <p>সুগন্ধি চিনিগুঁড়া চালে দমে রান্না নরম খাসির মাংস।</p>
+            <div class="prices">
+              <div class="price"><span>হাফ</span><b>৳২৮০</b></div>
+              <div class="price"><span>ফুল</span><b>৳৫২০</b></div>
             </div>
-            <a href="mailto:info@fakruddin.com?subject=বিরিয়ানি%20ডালা%20অর্ডার" class="btn-outline">ডালা অর্ডার করুন</a>
           </div>
+        </article>
+        <article class="card">
+          <div class="ph"><img src="img/kacchi-basmati.jpg" alt="মাটন কাচ্চি বাসমতি"></div>
+          <div class="body">
+            <span class="tag">বাসমতি চাল</span>
+            <h3>মাটন কাচ্চি — বাসমতি</h3>
+            <p>লম্বা বাসমতি চালের ঝরঝরে কাচ্চি, একই ঐতিহ্যবাহী মসলা।</p>
+            <div class="prices">
+              <div class="price"><span>হাফ</span><b>৳৩০০</b></div>
+              <div class="price"><span>ফুল</span><b>৳৫৪০</b></div>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph"><img src="img/chicken-biryani.jpg" alt="চিকেন বিরিয়ানি"></div>
+          <div class="body">
+            <span class="tag">ফুল প্লেট</span>
+            <h3>চিকেন বিরিয়ানি</h3>
+            <p>মসলাদার চিকেন আর সুগন্ধি চালের ভরপুর প্লেট।</p>
+            <div class="prices">
+              <div class="price"><span>ফুল</span><b>৳৪২০</b></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="dala" class="dala">
+    <div class="wrap dala-grid">
+      <div class="ph"><img src="img/dala.jpg" alt="বিরিয়ানি ডালা"></div>
+      <div>
+        <p class="kicker">বড় আয়োজনের জন্য</p>
+        <h2>বিরিয়ানি ডালা</h2>
+        <p>পারিবারিক মিলনমেলা, বিয়ে কিংবা অফিসের আয়োজন — পুরো ডালা জুড়ে ফখরুদ্দিনের কাচ্চি, সবার মুখে একই প্রশংসা।</p>
+        <div class="big-price">৳৬,৫০০</div>
+        <p>এক ডালা</p>
+        <div class="cta"><a class="btn" href="mailto:info@fakruddin.com?subject=বিরিয়ানি%20ডালা%20অর্ডার">ডালা অর্ডার করুন</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">সাথে যা থাকছে</p>
+          <h2>অনুষঙ্গ</h2>
         </div>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-main">
-        <p class="footer-brand">ফখরুদ্দিন বিরিয়ানি • ১৯৬৬ থেকে</p>
-        <a href="mailto:info@fakruddin.com" class="footer-contact">info@fakruddin.com</a>
+      <div class="sides">
+        <div class="side"><img src="img/borhani.jpg" alt="শাহী বোরহানি"><div><h3>শাহী বোরহানি</h3><p>২৫০ মিলি</p><b>৳৬০</b></div></div>
+        <div class="side"><img src="img/jali-kabab.jpg" alt="জালি কাবাব"><div><h3>জালি কাবাব</h3><p>এক পিস</p><b>৳৬০</b></div></div>
+        <div class="side"><img src="img/firni.jpg" alt="শাহী ফিরনি"><div><h3>শাহী ফিরনি</h3><p>মিষ্টান্ন</p><b>৳৫০</b></div></div>
       </div>
-      <p class="footer-note">রিডিজাইন ধারণা — কেবল উপস্থাপনার জন্য নির্মিত হোমপেজ। দাম বর্তমান ওয়েবসাইট থেকে নেওয়া (১৯ ডিসেম্বর ২০২৬)।</p>
     </div>
-  </footer>
+  </section>
+
+  <section id="heritage" class="heritage">
+    <div class="wrap">
+      <p class="kicker">আমাদের ঐতিহ্য</p>
+      <h2>১৯৬৬ সালে ফখরুদ্দিন মুন্সির হাতে শুরু, আজও একই স্বাদ।</h2>
+      <p>তিন প্রজন্ম ধরে একই যত্ন, একই মসলা, একই দম। ঢাকাবাসীর কাছে ফখরুদ্দিন মানেই কাচ্চির আসল ঠিকানা।</p>
+      <div class="years">
+        <div><b>১৯৬৬</b><span>যাত্রা শুরু</span></div>
+        <div><b>৫৯+ বছর</b><span>ঐতিহ্য</span></div>
+        <div><b>৩ প্রজন্ম</b><span>পারিবারিক যত্ন</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><b>ফখরুদ্দিন</b><span>বিরিয়ানি • ১৯৬৬</span></a>
+        <p>ঢাকার আসল কাচ্চির স্বাদ — ১৯৬৬ থেকে আজ পর্যন্ত।</p>
+      </div>
+      <div>
+        <p style="margin-top:0">অর্ডার ও যোগাযোগ<br><a href="mailto:info@fakruddin.com" style="color:var(--gold2);font-size:1.2rem">info@fakruddin.com</a></p>
+      </div>
+    </div>
+    <div class="note">
+      <span>রিডিজাইন ধারণা — কেবল উপস্থাপনার জন্য। ছবি ও দাম বর্তমান ওয়েবসাইট থেকে (১৯ ডিসেম্বর ২০২৬)।</span>
+      <span>ফন্ট: কালপুরুষ</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
